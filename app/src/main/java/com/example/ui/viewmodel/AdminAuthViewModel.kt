@@ -14,15 +14,35 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.Body
+import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.POST
+import retrofit2.http.Query
 import okhttp3.ResponseBody
 import java.util.concurrent.TimeUnit
 import org.json.JSONObject
 
 private data class AdminLoginRequest(@Json(name = "password") val password: String)
+
+data class AdminDashboardStats(
+    val students: Long = 0,
+    val teachers: Long = 0,
+    val classes: Long = 0,
+    val payments: Long = 0,
+    val registrations: Long = 0,
+    val newRegistrations: Long = 0,
+    val monthlyRevenue: Long = 0
+)
+
 private interface AdminLoginApi {
     @POST("api/admin")
     suspend fun login(@Body body: AdminLoginRequest): Response<ResponseBody>
+
+    @GET("api/admin")
+    suspend fun dashboard(
+        @Query("resource") resource: String = "dashboard",
+        @Header("Authorization") authorization: String
+    ): Response<ResponseBody>
 }
 
 class AdminAuthViewModel(application: Application) : AndroidViewModel(application) {
@@ -47,6 +67,13 @@ class AdminAuthViewModel(application: Application) : AndroidViewModel(applicatio
     val error = _error.asStateFlow()
     private val _authenticated = MutableStateFlow(storage.getValidToken() != null)
     val authenticated = _authenticated.asStateFlow()
+
+    private val _dashboardLoading = MutableStateFlow(false)
+    val dashboardLoading = _dashboardLoading.asStateFlow()
+    private val _dashboardError = MutableStateFlow<String?>(null)
+    val dashboardError = _dashboardError.asStateFlow()
+    private val _dashboardStats = MutableStateFlow<AdminDashboardStats?>(null)
+    val dashboardStats = _dashboardStats.asStateFlow()
 
     fun login(password: String) {
         if (password.isBlank() || _loading.value) {
@@ -78,10 +105,53 @@ class AdminAuthViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    fun loadDashboard() {
+        if (_dashboardLoading.value) return
+        viewModelScope.launch {
+            _dashboardLoading.value = true
+            _dashboardError.value = null
+            try {
+                val token = storage.getValidToken()
+                if (token.isNullOrBlank()) {
+                    _authenticated.value = false
+                    _dashboardError.value = "نشست مدیر منقضی شده است. دوباره وارد شوید."
+                    return@launch
+                }
+                val response = api.dashboard(authorization = "Bearer $token")
+                val raw = response.body()?.string().orEmpty()
+                val json = runCatching { JSONObject(raw) }.getOrNull()
+                if (response.isSuccessful && json != null) {
+                    _dashboardStats.value = AdminDashboardStats(
+                        students = json.optLong("students"),
+                        teachers = json.optLong("teachers"),
+                        classes = json.optLong("classes"),
+                        payments = json.optLong("payments"),
+                        registrations = json.optLong("registrations"),
+                        newRegistrations = json.optLong("newRegistrations"),
+                        monthlyRevenue = json.optLong("monthlyRevenue")
+                    )
+                } else {
+                    val message = json?.optString("error")?.takeIf { it.isNotBlank() }
+                    _dashboardError.value = message ?: "دریافت آمار مدیریت ناموفق بود."
+                    if (response.code() == 401) {
+                        storage.clear()
+                        _authenticated.value = false
+                    }
+                }
+            } catch (_: Exception) {
+                _dashboardError.value = "ارتباط با سرور برقرار نشد. دوباره تلاش کنید."
+            } finally {
+                _dashboardLoading.value = false
+            }
+        }
+    }
+
     fun logout() {
         storage.clear()
         _authenticated.value = false
         _error.value = null
+        _dashboardStats.value = null
+        _dashboardError.value = null
     }
 
     fun clearError() {
