@@ -1,0 +1,495 @@
+<!-- ۱۷. اطلاعیه‌ها | Announcements -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اطلاعیه‌ها | شکوه اندیشه</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'turquoise': '#00B4B6',
+        'turquoise-soft': '#E6F7F7',
+        'navy-deep': '#091B33',
+        'light-primary': '#0F294A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001B3B',
+        'light-secondary': '#1D5B9E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF1FF',
+        'light-on-secondary-container': '#00315E',
+        'light-tertiary': '#007377',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8F4F4',
+        'light-on-tertiary-container': '#002A2C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DFF9EC',
+        'light-on-success-container': '#002114',
+        'light-background': '#F6F9FC',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F6F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FA',
+        'light-surface-container': '#E6EEF8',
+        'light-surface-container-high': '#DCE7F5',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#4A5A70',
+        'light-outline': '#7A899E',
+        'light-outline-variant': '#D5DFEC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between">
+      <a href="../student-home/StudentHome.html" aria-label="بازگشت به خانه" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-secondary-container">
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">اطلاعیه‌ها و اخبار</h1>
+      <div class="w-11"></div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-4">
+      <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-5 shadow-[0_8px_24px_-6px_rgba(15,41,74,0.06)] flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container">
+            <span data-design-text-token="label-sm" class="text-label-sm">اطلاعیه مهم</span>
+          </span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">امروز • ۰۹:۳۰</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">برگزاری آزمون میان‌ترم Speaking</h2>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+          آزمون شفاهی میان‌ترم تمامی گروه‌های آیلتس روز پنج‌شنبه ۲۷ آذر از ساعت ۱۶ در طبقه دوم آموزشگاه برگزار خواهد شد. حضور ۱۵ دقیقه قبل الزامی است.
+        </p>
+      </article>
+
+      <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full bg-turquoise-soft text-light-tertiary">
+            <span data-design-text-token="label-sm" class="text-label-sm">رویداد فرهنگی</span>
+          </span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">۲ روز پیش</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">کارگاه رایگان مدیریت استرس در آزمون‌های بین‌المللی</h2>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+          این کارگاه ویژه زبان‌آموزان سطوح پیشرفته شکوه اندیشه روز جمعه در سالن همایش برگزار می‌شود.
+        </p>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- ۱۸. مرکز پشتیبانی | Support Center -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرکز پشتیبانی | شکوه اندیشه</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'turquoise': '#00B4B6',
+        'turquoise-soft': '#E6F7F7',
+        'navy-deep': '#091B33',
+        'light-primary': '#0F294A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001B3B',
+        'light-secondary': '#1D5B9E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF1FF',
+        'light-on-secondary-container': '#00315E',
+        'light-tertiary': '#007377',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8F4F4',
+        'light-on-tertiary-container': '#002A2C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DFF9EC',
+        'light-on-success-container': '#002114',
+        'light-background': '#F6F9FC',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F6F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FA',
+        'light-surface-container': '#E6EEF8',
+        'light-surface-container-high': '#DCE7F5',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#4A5A70',
+        'light-outline': '#7A899E',
+        'light-outline-variant': '#D5DFEC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between">
+      <a href="../student-profile/StudentProfile.html" aria-label="بازگشت به پروفایل" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-secondary-container">
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">مرکز پشتیبانی</h1>
+      <div class="w-11"></div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-5">
+      <!-- Create Support Ticket -->
+      <section class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-4 shadow-[0_8px_24px_-6px_rgba(15,41,74,0.06)] flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">ارسال تیکت جدید</h2>
+        <input type="text" placeholder="موضوع درخواست (مثال: تغییر ساعت کلاس)" class="w-full min-h-11 px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-turquoise focus-visible:ring-2 focus-visible:ring-turquoise">
+        <textarea rows="3" placeholder="توضیحات خود را بنویسید..." class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-turquoise focus-visible:ring-2 focus-visible:ring-turquoise"></textarea>
+        <button type="button" class="inline-flex items-center justify-center gap-2 w-full min-h-12 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">ثبت تیکت پشتیبانی</span>
+        </button>
+      </section>
+
+      <!-- Previous Tickets -->
+      <section aria-label="تیکت‌های قبلی" class="flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">تیکت‌های ثبت‌شده</h2>
+
+        <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="text-label-md text-light-primary">درخواست دریافت کارنامه ترم قبل</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container">
+              <span data-design-text-token="label-sm" class="text-label-sm">پاسخ داده‌شده</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+            پاسخ پشتیبانی: کارنامه شما در بخش گواهینامه‌ها و سوابق تحصیلی قابل دریافت است.
+          </p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- ۱۹. گواهینامه‌ها | Certificates -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گواهینامه‌ها | شکوه اندیشه</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'turquoise': '#00B4B6',
+        'turquoise-soft': '#E6F7F7',
+        'navy-deep': '#091B33',
+        'light-primary': '#0F294A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001B3B',
+        'light-secondary': '#1D5B9E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF1FF',
+        'light-on-secondary-container': '#00315E',
+        'light-tertiary': '#007377',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8F4F4',
+        'light-on-tertiary-container': '#002A2C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDE3',
+        'light-on-warning-container': '#4D2600',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DFF9EC',
+        'light-on-success-container': '#002114',
+        'light-background': '#F6F9FC',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F6F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FA',
+        'light-surface-container': '#E6EEF8',
+        'light-surface-container-high': '#DCE7F5',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#4A5A70',
+        'light-outline': '#7A899E',
+        'light-outline-variant': '#D5DFEC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between">
+      <a href="../student-home/StudentHome.html" aria-label="بازگشت به خانه" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-secondary-container">
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">گواهینامه‌های پایان دوره</h1>
+      <div class="w-11"></div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-5">
+      <!-- Featured Certificate Card -->
+      <article class="bg-light-primary text-light-on-primary rounded-xl p-5 shadow-[0_12px_28px_-8px_rgba(15,41,74,0.35)] border border-turquoise/40 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-turquoise text-navy-deep">
+              <span data-design-text-token="label-sm" class="text-label-sm">معتبر و تأییدشده</span>
+            </span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary mt-1">
+              گواهینامه سطح Upper-Intermediate
+            </h2>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-primary-container">آموزشگاه زبان شکوه اندیشه</span>
+          </div>
+          <span class="material-symbols-outlined text-turquoise text-[36px]" aria-hidden="true">workspace_premium</span>
+        </div>
+
+        <div class="bg-navy-deep/60 rounded-lg p-3.5 grid grid-cols-2 gap-3">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-primary-container">تاریخ صدور</span>
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-primary tabular-nums">۱۵ شهریور ۱۴۰۵</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-primary-container">کد استعلام</span>
+            <span data-design-text-token="label-md" class="text-label-md text-turquoise tabular-nums" dir="ltr">SA-CERT-9042</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Second Certificate -->
+      <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-md bg-turquoise-soft text-light-tertiary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified</span>
+          </div>
+          <div class="flex flex-col">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">گواهینامه سطح Intermediate</h2>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant tabular-nums">صادرشده در خرداد ۱۴۰۵ • نمره ۹۳</span>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

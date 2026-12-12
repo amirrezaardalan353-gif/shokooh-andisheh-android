@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="shokooh_secure_session.xml" />
+    <exclude domain="database" path="shokooh_andisheh_db" />
+    <exclude domain="database" path="shokooh_andisheh_db-wal" />
+    <exclude domain="database" path="shokooh_andisheh_db-shm" />
+</full-backup-content>

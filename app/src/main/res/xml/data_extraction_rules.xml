@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="shokooh_secure_session.xml" />
+        <exclude domain="database" path="shokooh_andisheh_db" />
+        <exclude domain="database" path="shokooh_andisheh_db-wal" />
+        <exclude domain="database" path="shokooh_andisheh_db-shm" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="shokooh_secure_session.xml" />
+        <exclude domain="database" path="shokooh_andisheh_db" />
+        <exclude domain="database" path="shokooh_andisheh_db-wal" />
+        <exclude domain="database" path="shokooh_andisheh_db-shm" />
+    </device-transfer>
+</data-extraction-rules>

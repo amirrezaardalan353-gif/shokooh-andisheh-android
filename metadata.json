@@ -1,0 +1,6 @@
+{
+  "name": "شکوه اندیشه",
+  "description": "همراه هوشمند یادگیری زبان و مدیریت کلاس‌ها، تکالیف، آزمون‌ها و منابع آموزشگاه شکوه اندیشه",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

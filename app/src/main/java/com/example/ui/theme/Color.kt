@@ -1,0 +1,83 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+val Turquoise = Color(0xFF00B4B6)
+val TurquoiseSoft = Color(0xFFE6F7F7)
+val NavyDeep = Color(0xFF091B33)
+
+val LightPrimary = Color(0xFF0F294A)
+val LightOnPrimary = Color(0xFFFFFFFF)
+val LightPrimaryContainer = Color(0xFFD5E3FF)
+val LightOnPrimaryContainer = Color(0xFF001B3B)
+
+val LightSecondary = Color(0xFF1D5B9E)
+val LightOnSecondary = Color(0xFFFFFFFF)
+val LightSecondaryContainer = Color(0xFFEBF1FF)
+val LightOnSecondaryContainer = Color(0xFF00315E)
+
+val LightTertiary = Color(0xFF007377)
+val LightOnTertiary = Color(0xFFFFFFFF)
+val LightTertiaryContainer = Color(0xFFD8F4F4)
+val LightOnTertiaryContainer = Color(0xFF002A2C)
+
+val LightError = Color(0xFFBA1A1A)
+val LightOnError = Color(0xFFFFFFFF)
+val LightErrorContainer = Color(0xFFFFDAD6)
+val LightOnErrorContainer = Color(0xFF93000A)
+
+val LightWarning = Color(0xFF904D00)
+val LightOnWarning = Color(0xFFFFFFFF)
+val LightWarningContainer = Color(0xFFFFEDE3)
+val LightOnWarningContainer = Color(0xFF4D2600)
+
+val LightSuccess = Color(0xFF006C4A)
+val LightOnSuccess = Color(0xFFFFFFFF)
+val LightSuccessContainer = Color(0xFFDFF9EC)
+val LightOnSuccessContainer = Color(0xFF002114)
+
+val LightBackground = Color(0xFFF6F9FC)
+val LightOnBackground = Color(0xFF0B1C30)
+val LightSurface = Color(0xFFF6F9FC)
+val LightSurfaceContainerLowest = Color(0xFFFFFFFF)
+val LightSurfaceContainerLow = Color(0xFFEFF4FA)
+val LightSurfaceContainer = Color(0xFFE6EEF8)
+val LightSurfaceContainerHigh = Color(0xFFDCE7F5)
+val LightOnSurface = Color(0xFF0B1C30)
+val LightOnSurfaceVariant = Color(0xFF4A5A70)
+val LightOutline = Color(0xFF7A899E)
+val LightOutlineVariant = Color(0xFFD5DFEC)
+
+// Dark theme tokens aligned with NavyDeep & Turquoise
+val DarkPrimary = Color(0xFFA8C7FA)
+val DarkOnPrimary = Color(0xFF002F65)
+val DarkPrimaryContainer = Color(0xFF1A3A63)
+val DarkOnPrimaryContainer = Color(0xFFD5E3FF)
+val DarkSecondary = Color(0xFF7EC8FF)
+val DarkOnSecondary = Color(0xFF003258)
+val DarkSecondaryContainer = Color(0xFF143C6B)
+val DarkOnSecondaryContainer = Color(0xFFD5E8FF)
+val DarkTertiary = Turquoise
+val DarkOnTertiary = Color(0xFF002A2C)
+val DarkTertiaryContainer = Color(0xFF004F52)
+val DarkOnTertiaryContainer = Color(0xFFB3F2F3)
+val DarkBackground = NavyDeep
+val DarkSurface = Color(0xFF0D223D)
+val DarkSurfaceContainerLowest = Color(0xFF122B4B)
+val DarkSurfaceContainerLow = Color(0xFF163256)
+val DarkSurfaceContainer = Color(0xFF1C3C66)
+val DarkSurfaceContainerHigh = Color(0xFF234775)
+val DarkOnSurface = Color(0xFFEBF2FA)
+val DarkOnSurfaceVariant = Color(0xFFAAB8CC)
+val DarkOutline = Color(0xFF6B7E98)
+val DarkOutlineVariant = Color(0xFF2B4A70)
+val DarkError = Color(0xFFFFB4AB)
+val DarkOnError = Color(0xFF690005)
+val DarkErrorContainer = Color(0xFF93000A)
+val DarkOnErrorContainer = Color(0xFFFFDAD6)
+val DarkSuccess = Color(0xFF66DBB0)
+val DarkSuccessContainer = Color(0xFF005136)
+val DarkOnSuccessContainer = Color(0xFFDFF9EC)
+val DarkWarning = Color(0xFFFFB77D)
+val DarkWarningContainer = Color(0xFF6E3800)
+val DarkOnWarningContainer = Color(0xFFFFEDE3)
