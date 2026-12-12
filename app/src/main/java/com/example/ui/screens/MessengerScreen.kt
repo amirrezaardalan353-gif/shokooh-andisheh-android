@@ -39,6 +39,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -70,6 +71,14 @@ fun MessengerScreen(
     LaunchedEffect(Unit) {
         viewModel.refreshConversations()
         viewModel.refreshContacts()
+    }
+    LaunchedEffect(activeId) {
+        if (activeId == null) {
+            while (true) {
+                delay(10000)
+                viewModel.refreshConversations()
+            }
+        }
     }
 
     Scaffold(
