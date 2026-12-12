@@ -58,6 +58,7 @@ import com.example.ui.screens.ExamsScreen
 import com.example.ui.screens.GradesProgressScreen
 import com.example.ui.screens.LoginScreen
 import com.example.ui.screens.MessagesScreen
+import com.example.ui.screens.MessengerScreen
 import com.example.ui.screens.MyClassesScreen
 import com.example.ui.screens.OnlineClassroomScreen
 import com.example.ui.screens.PendingApprovalScreen
@@ -71,6 +72,7 @@ import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.theme.ShokoohTheme
 import com.example.ui.viewmodel.AcademyViewModel
 import com.example.ui.viewmodel.AdminAuthViewModel
+import com.example.ui.viewmodel.MessengerViewModel
 import com.google.firebase.messaging.FirebaseMessaging
 
 class MainActivity : ComponentActivity() {
@@ -118,7 +120,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ShokoohAndishehApp(
     viewModel: AcademyViewModel = viewModel(),
-    adminViewModel: AdminAuthViewModel = viewModel()
+    adminViewModel: AdminAuthViewModel = viewModel(),
+    messengerViewModel: MessengerViewModel = viewModel()
 ) {
     val initialRoute by viewModel.initialRoute.collectAsStateWithLifecycle()
     val reduceMotion = LocalReduceMotion.current
@@ -165,6 +168,9 @@ fun ShokoohAndishehApp(
 
     val messagesState by viewModel.messagesState.collectAsStateWithLifecycle()
     val unreadMessagesCount by viewModel.unreadMessagesCount.collectAsStateWithLifecycle()
+    val messengerConversations by messengerViewModel.conversations.collectAsStateWithLifecycle()
+    val messengerMessages by messengerViewModel.messages.collectAsStateWithLifecycle()
+    val messengerActiveConversation by messengerViewModel.activeConversation.collectAsStateWithLifecycle()
     val isSendingMessage by viewModel.isSendingMessage.collectAsStateWithLifecycle()
     val noticesState by viewModel.noticesState.collectAsStateWithLifecycle()
     val calendarState by viewModel.calendarState.collectAsStateWithLifecycle()
@@ -528,13 +534,9 @@ fun ShokoohAndishehApp(
         }
 
         composable(Routes.MESSAGES) {
-            MessagesScreen(
-                messagesState = messagesState,
-                unreadCount = unreadMessagesCount,
-                isSending = isSendingMessage,
-                onRefresh = viewModel::loadMessages,
-                onMarkRead = viewModel::markMessageRead,
-                onSendMessage = viewModel::sendMessage,
+            MessengerScreen(
+                viewModel = messengerViewModel,
+                currentStudentId = currentStudent?.studentId ?: 0,
                 onNavigate = routeHandler
             )
         }
