@@ -4,6 +4,8 @@ object Routes {
     const val WELCOME = "welcome"
     const val LOGIN = "login"
     const val REGISTER = "register"
+    const val ADMIN_LOGIN = "admin_login"
+    const val ADMIN_HOME = "admin_home"
     const val PENDING_APPROVAL = "pending_approval"
     const val ACCOUNT_STATUS = "account_status"
     const val ACCOUNT_STATUS_WITH_ARG = "account_status/{mode}"
