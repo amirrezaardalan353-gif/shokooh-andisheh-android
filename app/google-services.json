@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "367251952342",
+    "project_id": "shokooh-andisheh",
+    "storage_bucket": "shokooh-andisheh.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:367251952342:android:af293e78074f7be73aef77",
+        "android_client_info": {
+          "package_name": "com.aistudio.shokoohandisheh.x7k9pm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVsjmO39lp536iQckgHyMjVfs1ikXk2L0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
