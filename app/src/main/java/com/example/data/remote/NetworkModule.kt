@@ -1,7 +1,6 @@
 package com.example.data.remote
 
 import com.example.BuildConfig
-import com.example.data.local.SessionTokenStore
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import okhttp3.OkHttpClient
