@@ -309,11 +309,24 @@ class AcademyRepository(
             }
 
             if (!response.isSuccessful) {
-                logDebugHttpError(response, rawBody)
-                val msg = extractMessage(json)
-                    ?: "ثبت‌نام ناموفق بود (کد ${toPersianDigits(response.code().toString())})."
-                return@withContext AuthResult.Error(msg)
-            }
+    logDebugHttpError(response, rawBody)
+
+    val msg = extractMessage(json)
+        ?: "ثبت‌نام ناموفق بود (کد ${toPersianDigits(response.code().toString())})."
+
+    val diagnostic = json?.optString("diagnostic")
+        ?.trim()
+        ?.takeIf { it.isNotBlank() && it != "null" }
+        ?.take(180)
+
+    val detailedMessage = if (response.code() >= 500 && diagnostic != null) {
+        "$msg\nجزئیات فنی: $diagnostic"
+    } else {
+        msg
+    }
+
+    return@withContext AuthResult.Error(detailedMessage)
+}
 
             val token = json?.optString("token").orEmpty()
                 .ifBlank { json?.optString("accessToken").orEmpty() }
