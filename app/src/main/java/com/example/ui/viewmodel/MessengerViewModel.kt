@@ -14,6 +14,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import okhttp3.WebSocket
 import okhttp3.ResponseBody
 import org.json.JSONObject
 import retrofit2.Response
@@ -60,11 +61,13 @@ class MessengerViewModel(application: Application) : AndroidViewModel(applicatio
     private val _error = MutableStateFlow<String?>(null)
     val error = _error.asStateFlow()
 
+    private val tokenStorage = SecureTokenStorage(application)
     private val api = NetworkModule.createApiService(
-        tokenStorage = SecureTokenStorage(application),
+        tokenStorage = tokenStorage,
         onUnauthorized = { _error.value = "نشست شما منقضی شده است. دوباره وارد شوید." }
     )
     private var pollingJob: Job? = null
+    private var messengerSocket: WebSocket? = null
 
     init {
         refreshConversations()
@@ -143,15 +146,24 @@ class MessengerViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun openConversation(id: Int) {
         pollingJob?.cancel()
+        messengerSocket?.close(1000, "switch conversation")
+        messengerSocket = null
         _activeConversation.value = id
         _messages.value = emptyList()
         pollingJob = viewModelScope.launch {
             _loading.value = true
             loadNewMessages(id, 0L)
             markRead(id)
+            messengerSocket = NetworkModule.openMessengerSocket(tokenStorage, id) {
+                viewModelScope.launch {
+                    loadNewMessages(id, _messages.value.lastOrNull()?.id ?: 0L)
+                    markRead(id)
+                    refreshConversations()
+                }
+            }
             _loading.value = false
             while (_activeConversation.value == id) {
-                delay(2500)
+                delay(15000)
                 loadNewMessages(id, _messages.value.lastOrNull()?.id ?: 0L)
                 markRead(id)
                 refreshConversations()
@@ -230,6 +242,8 @@ class MessengerViewModel(application: Application) : AndroidViewModel(applicatio
     fun closeConversation() {
         pollingJob?.cancel()
         pollingJob = null
+        messengerSocket?.close(1000, "conversation closed")
+        messengerSocket = null
         _activeConversation.value = null
         _messages.value = emptyList()
         refreshConversations()
@@ -237,6 +251,8 @@ class MessengerViewModel(application: Application) : AndroidViewModel(applicatio
 
     override fun onCleared() {
         pollingJob?.cancel()
+        messengerSocket?.close(1000, "view model cleared")
+        messengerSocket = null
         super.onCleared()
     }
 }
