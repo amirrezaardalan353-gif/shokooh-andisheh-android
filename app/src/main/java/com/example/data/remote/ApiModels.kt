@@ -49,3 +49,6 @@ data class ReplyTicketPatchRequest(
     @Json(name = "id") val id: Int,
     @Json(name = "message") val message: String
 )
+data class FcmTokenRequest(
+    @Json(name = "token") val token: String
+)
