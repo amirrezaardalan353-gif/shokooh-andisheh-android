@@ -47,6 +47,8 @@ import com.example.ui.motion.LocalReduceMotion
 import com.example.ui.motion.ShokoohLoadingDots
 import com.example.ui.navigation.Routes
 import com.example.ui.screens.AccountStatusScreen
+import com.example.ui.screens.AdminHomeScreen
+import com.example.ui.screens.AdminLoginScreen
 import com.example.ui.screens.AnnouncementsScreen
 import com.example.ui.screens.AssignmentsScreen
 import com.example.ui.screens.AttendanceScreen
@@ -68,6 +70,7 @@ import com.example.ui.screens.WelcomeScreen
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.theme.ShokoohTheme
 import com.example.ui.viewmodel.AcademyViewModel
+import com.example.ui.viewmodel.AdminAuthViewModel
 import com.google.firebase.messaging.FirebaseMessaging
 
 class MainActivity : ComponentActivity() {
@@ -150,6 +153,9 @@ fun ShokoohAndishehApp(
     val pendingMessage by viewModel.pendingMessage.collectAsStateWithLifecycle()
     val sessionExpiredEvent by viewModel.sessionExpiredEvent.collectAsStateWithLifecycle()
     val isAuthLoading by viewModel.isAuthLoading.collectAsStateWithLifecycle()
+    val isAdminLoading by adminViewModel.loading.collectAsStateWithLifecycle()
+    val adminError by adminViewModel.error.collectAsStateWithLifecycle()
+    val isAdminAuthenticated by adminViewModel.authenticated.collectAsStateWithLifecycle()
     val notifyClassStart by viewModel.notifyClassStart.collectAsStateWithLifecycle()
     val notifyDeadline by viewModel.notifyDeadline.collectAsStateWithLifecycle()
 
@@ -273,6 +279,40 @@ fun ShokoohAndishehApp(
                 onNavigateToRegister = {
                     viewModel.clearAuthError()
                     navController.navigate(Routes.REGISTER)
+                },
+                onNavigateToAdminLogin = {
+                    adminViewModel.clearError()
+                    navController.navigate(Routes.ADMIN_LOGIN)
+                }
+            )
+        }
+
+        composable(Routes.ADMIN_LOGIN) {
+            AdminLoginScreen(
+                loading = isAdminLoading,
+                errorMessage = adminError,
+                onBack = { navController.popBackStack() },
+                onClearError = adminViewModel::clearError,
+                onLogin = adminViewModel::login
+            )
+            LaunchedEffect(isAdminAuthenticated) {
+                if (isAdminAuthenticated && navController.currentDestination?.route == Routes.ADMIN_LOGIN) {
+                    navController.navigate(Routes.ADMIN_HOME) {
+                        popUpTo(Routes.ADMIN_LOGIN) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                }
+            }
+        }
+
+        composable(Routes.ADMIN_HOME) {
+            AdminHomeScreen(
+                onLogout = {
+                    adminViewModel.logout()
+                    navController.navigate(Routes.WELCOME) {
+                        popUpTo(0) { inclusive = true }
+                        launchSingleTop = true
+                    }
                 }
             )
         }
