@@ -298,7 +298,7 @@ fun WelcomeScreen(
                     border = BorderStroke(1.dp, ShokoohTheme.colors.outlineVariant)
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.AdminPanelSettings,
+                        imageVector = Icons.Filled.VerifiedUser,
                         contentDescription = null,
                         modifier = Modifier.size(19.dp)
                     )
