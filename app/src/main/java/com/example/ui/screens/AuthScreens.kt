@@ -120,7 +120,8 @@ import com.example.ui.theme.ShokoohTheme
 @Composable
 fun WelcomeScreen(
     onNavigateToLogin: () -> Unit,
-    onNavigateToRegister: () -> Unit
+    onNavigateToRegister: () -> Unit,
+    onNavigateToAdminLogin: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -286,6 +287,23 @@ fun WelcomeScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(text = "ورود به حساب", style = MaterialTheme.typography.labelLarge)
+                }
+
+                ShokoohOutlinedButton(
+                    onClick = onNavigateToAdminLogin,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("welcome_admin_login_button"),
+                    border = BorderStroke(1.dp, ShokoohTheme.colors.outlineVariant)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.AdminPanelSettings,
+                        contentDescription = null,
+                        modifier = Modifier.size(19.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = "ورود مدیر", style = MaterialTheme.typography.labelLarge)
                 }
 
                 ShokoohOutlinedButton(
