@@ -52,3 +52,22 @@ data class ReplyTicketPatchRequest(
 data class FcmTokenRequest(
     @Json(name = "token") val token: String
 )
+
+
+data class DirectChatRequest(
+    @Json(name = "student_id") val studentId: Int
+)
+
+data class SendMessengerMessageRequest(
+    @Json(name = "conversation_id") val conversationId: Int,
+    @Json(name = "message") val message: String
+)
+
+data class MessengerReadRequest(
+    @Json(name = "conversation_id") val conversationId: Int
+)
+
+data class MessengerReportRequest(
+    @Json(name = "message_id") val messageId: Int,
+    @Json(name = "reason") val reason: String
+)
