@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui.navigation.Routes
+import com.example.ui.components.StudentBottomNavBar
 import com.example.ui.theme.ShokoohTheme
 import com.example.ui.viewmodel.MessengerConversation
 import com.example.ui.viewmodel.MessengerViewModel
