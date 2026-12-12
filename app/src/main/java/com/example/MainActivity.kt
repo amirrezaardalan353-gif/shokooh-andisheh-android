@@ -157,6 +157,9 @@ fun ShokoohAndishehApp(
     val isAdminLoading by adminViewModel.loading.collectAsStateWithLifecycle()
     val adminError by adminViewModel.error.collectAsStateWithLifecycle()
     val isAdminAuthenticated by adminViewModel.authenticated.collectAsStateWithLifecycle()
+    val adminDashboardStats by adminViewModel.dashboardStats.collectAsStateWithLifecycle()
+    val isAdminDashboardLoading by adminViewModel.dashboardLoading.collectAsStateWithLifecycle()
+    val adminDashboardError by adminViewModel.dashboardError.collectAsStateWithLifecycle()
     val notifyClassStart by viewModel.notifyClassStart.collectAsStateWithLifecycle()
     val notifyDeadline by viewModel.notifyDeadline.collectAsStateWithLifecycle()
 
@@ -308,6 +311,10 @@ fun ShokoohAndishehApp(
 
         composable(Routes.ADMIN_HOME) {
             AdminHomeScreen(
+                stats = adminDashboardStats,
+                loading = isAdminDashboardLoading,
+                errorMessage = adminDashboardError,
+                onRefresh = adminViewModel::loadDashboard,
                 onLogout = {
                     adminViewModel.logout()
                     navController.navigate(Routes.WELCOME) {
