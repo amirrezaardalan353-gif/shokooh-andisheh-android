@@ -117,7 +117,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun ShokoohAndishehApp(
-    viewModel: AcademyViewModel = viewModel()
+    viewModel: AcademyViewModel = viewModel(),
+    adminViewModel: AdminAuthViewModel = viewModel()
 ) {
     val initialRoute by viewModel.initialRoute.collectAsStateWithLifecycle()
     val reduceMotion = LocalReduceMotion.current
