@@ -1,6 +1,11 @@
+
 package com.example
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -27,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
@@ -61,14 +68,45 @@ import com.example.ui.screens.WelcomeScreen
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.theme.ShokoohTheme
 import com.example.ui.viewmodel.AcademyViewModel
+import com.google.firebase.messaging.FirebaseMessaging
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
+
+        requestNotificationPermission()
+
+        FirebaseMessaging.getInstance().token
+            .addOnSuccessListener {
+                Log.d("ShokoohFCM", "FCM token received successfully")
+            }
+            .addOnFailureListener { error ->
+                Log.e("ShokoohFCM", "FCM token retrieval failed", error)
+            }
+
         setContent {
             MyApplicationTheme {
                 ShokoohAndishehApp()
+            }
+        }
+    }
+
+    private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (
+                ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    1001
+                )
             }
         }
     }
@@ -174,22 +212,34 @@ fun ShokoohAndishehApp(
         enterTransition = {
             if (reduceMotion) {
                 EnterTransition.None
-            } else if (initialState.destination.route in tabRoutes && targetState.destination.route in tabRoutes) {
+            } else if (
+                initialState.destination.route in tabRoutes &&
+                targetState.destination.route in tabRoutes
+            ) {
                 fadeIn(tween(220, easing = FastOutSlowInEasing)) +
-                    scaleIn(initialScale = 0.985f, animationSpec = tween(220, easing = FastOutSlowInEasing))
+                    scaleIn(
+                        initialScale = 0.985f,
+                        animationSpec = tween(220, easing = FastOutSlowInEasing)
+                    )
             } else {
-                // RTL forward push enters from left
-                slideInHorizontally(tween(280, easing = FastOutSlowInEasing)) { -it / 5 } +
+                slideInHorizontally(
+                    tween(280, easing = FastOutSlowInEasing)
+                ) { -it / 5 } +
                     fadeIn(tween(240, easing = FastOutSlowInEasing))
             }
         },
         exitTransition = {
             if (reduceMotion) {
                 ExitTransition.None
-            } else if (initialState.destination.route in tabRoutes && targetState.destination.route in tabRoutes) {
+            } else if (
+                initialState.destination.route in tabRoutes &&
+                targetState.destination.route in tabRoutes
+            ) {
                 fadeOut(tween(170, easing = FastOutSlowInEasing))
             } else {
-                slideOutHorizontally(tween(260, easing = FastOutSlowInEasing)) { it / 6 } +
+                slideOutHorizontally(
+                    tween(260, easing = FastOutSlowInEasing)
+                ) { it / 6 } +
                     fadeOut(tween(200, easing = FastOutSlowInEasing))
             }
         },
@@ -197,7 +247,9 @@ fun ShokoohAndishehApp(
             if (reduceMotion) {
                 EnterTransition.None
             } else {
-                slideInHorizontally(tween(260, easing = FastOutSlowInEasing)) { it / 6 } +
+                slideInHorizontally(
+                    tween(260, easing = FastOutSlowInEasing)
+                ) { it / 6 } +
                     fadeIn(tween(220, easing = FastOutSlowInEasing))
             }
         },
@@ -205,7 +257,9 @@ fun ShokoohAndishehApp(
             if (reduceMotion) {
                 ExitTransition.None
             } else {
-                slideOutHorizontally(tween(260, easing = FastOutSlowInEasing)) { -it / 5 } +
+                slideOutHorizontally(
+                    tween(260, easing = FastOutSlowInEasing)
+                ) { -it / 5 } +
                     fadeOut(tween(200, easing = FastOutSlowInEasing))
             }
         }
@@ -246,7 +300,8 @@ fun ShokoohAndishehApp(
                                     launchSingleTop = true
                                 }
                             }
-                            is AuthResult.Pending -> navController.navigate(Routes.PENDING_APPROVAL)
+                            is AuthResult.Pending ->
+                                navController.navigate(Routes.PENDING_APPROVAL)
                             is AuthResult.Error -> Unit
                         }
                     }
@@ -267,8 +322,15 @@ fun ShokoohAndishehApp(
                     viewModel.clearAuthError()
                     navController.popBackStack()
                 },
-                onRegisterSubmit = { firstName, lastName, mobile, password, confirmPassword ->
-                    viewModel.register(firstName, lastName, mobile, password, confirmPassword) { result ->
+                onRegisterSubmit = {
+                    firstName, lastName, mobile, password, confirmPassword ->
+                    viewModel.register(
+                        firstName,
+                        lastName,
+                        mobile,
+                        password,
+                        confirmPassword
+                    ) { result ->
                         when (result) {
                             is AuthResult.Success -> {
                                 navController.navigate(Routes.STUDENT_HOME) {
@@ -328,7 +390,9 @@ fun ShokoohAndishehApp(
 
         composable(
             route = Routes.ACCOUNT_STATUS_WITH_ARG,
-            arguments = listOf(navArgument("mode") { type = NavType.StringType })
+            arguments = listOf(navArgument("mode") {
+                type = NavType.StringType
+            })
         ) { backStackEntry ->
             val mode = backStackEntry.arguments?.getString("mode") ?: "rejected"
             AccountStatusScreen(
@@ -439,7 +503,9 @@ fun ShokoohAndishehApp(
                 selectedClassId = selectedBoardClassId,
                 onSelectClass = viewModel::openBoardForClass,
                 onSelectPage = viewModel::selectBoardPage,
-                onRefreshBoard = { viewModel.openBoardForClass(selectedBoardClassId) },
+                onRefreshBoard = {
+                    viewModel.openBoardForClass(selectedBoardClassId)
+                },
                 onExitClick = { navController.popBackStack() }
             )
         }
