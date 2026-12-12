@@ -73,4 +73,35 @@ interface ShokoohApiService {
         @Query("resource") resource: String = "tickets",
         @Body body: ReplyTicketPatchRequest
     ): Response<ResponseBody>
+    @GET("api/messenger")
+    suspend fun getMessengerResource(
+        @Query("resource") resource: String,
+        @Query("conversation_id") conversationId: Int? = null,
+        @Query("after") after: Long? = null
+    ): Response<ResponseBody>
+
+    @POST("api/messenger")
+    suspend fun startDirectChat(
+        @Query("resource") resource: String = "direct",
+        @Body body: DirectChatRequest
+    ): Response<ResponseBody>
+
+    @POST("api/messenger")
+    suspend fun sendMessengerMessage(
+        @Query("resource") resource: String = "messages",
+        @Body body: SendMessengerMessageRequest
+    ): Response<ResponseBody>
+
+    @PATCH("api/messenger")
+    suspend fun markMessengerRead(
+        @Query("resource") resource: String = "read",
+        @Body body: MessengerReadRequest
+    ): Response<ResponseBody>
+
+    @POST("api/messenger")
+    suspend fun reportMessengerMessage(
+        @Query("resource") resource: String = "reports",
+        @Body body: MessengerReportRequest
+    ): Response<ResponseBody>
+
 }
