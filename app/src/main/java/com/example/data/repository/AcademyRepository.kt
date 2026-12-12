@@ -28,6 +28,7 @@ import com.example.data.model.FileOpenOutcome
 import com.example.data.model.LibraryResource
 import com.example.data.model.ResourceType
 import com.example.data.remote.CreateTicketRequest
+import com.example.data.remote.FcmTokenRequest
 import com.example.data.remote.MarkIdPatchRequest
 import com.example.data.remote.MobileAuthRequest
 import com.example.data.remote.MobileAuthUserDto
@@ -35,6 +36,8 @@ import com.example.data.remote.NetworkModule
 import com.example.data.remote.ReplyTicketPatchRequest
 import com.example.data.remote.SendCampusMessageRequest
 import com.example.data.remote.ShokoohApiService
+import com.google.android.gms.tasks.Tasks
+import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -81,6 +84,29 @@ class AcademyRepository(
 ) {
     private val studentDao = database.studentDao()
 
+    private suspend fun registerFcmToken() {
+        try {
+            val token = Tasks.await(FirebaseMessaging.getInstance().token)
+
+            if (token.isBlank()) return
+
+            val response = apiService.registerFcmToken(
+                body = FcmTokenRequest(token = token)
+            )
+
+            if (!response.isSuccessful) {
+                Log.w(
+                    "ShokoohFCM",
+                    "ثبت توکن اعلان ناموفق بود: HTTP ${response.code()}"
+                )
+            } else {
+                Log.d("ShokoohFCM", "توکن اعلان در سرور ثبت شد.")
+            }
+        } catch (e: Exception) {
+            Log.w("ShokoohFCM", "ثبت توکن اعلان انجام نشد.", e)
+        }
+    }
+
     val loggedInMobile: Flow<String?> = prefs.loggedInMobile
     val notifyClassStart: Flow<Boolean> = prefs.notifyClassStart
     val notifyDeadline: Flow<Boolean> = prefs.notifyDeadline
@@ -122,6 +148,7 @@ class AcademyRepository(
                     }
                     studentDao.insert(entity)
                     prefs.setLoggedInMobile(entity.mobile)
+                    registerFcmToken()
                     SessionCheckResult.Authenticated(entity)
                 } else {
                     clearSessionData()
@@ -250,6 +277,7 @@ class AcademyRepository(
             }
             studentDao.insert(entity)
             prefs.setLoggedInMobile(entity.mobile)
+            registerFcmToken()
             AuthResult.Success(entity)
         } catch (_: IOException) {
             AuthResult.Error("اتصال به سرور شکوه اندیشه برقرار نشد. وضعیت اینترنت خود را بررسی کنید.")
@@ -278,7 +306,7 @@ class AcademyRepository(
         if (password.length < 6) {
             return@withContext AuthResult.Error("رمز عبور باید حداقل ۶ کاراکتر باشد.")
         }
-        if (password != confirmPassword) {
+                if (password != confirmPassword) {
             return@withContext AuthResult.Error("رمز عبور و تکرار آن یکسان نیستند.")
         }
 
@@ -309,24 +337,24 @@ class AcademyRepository(
             }
 
             if (!response.isSuccessful) {
-    logDebugHttpError(response, rawBody)
+                logDebugHttpError(response, rawBody)
 
-    val msg = extractMessage(json)
-        ?: "ثبت‌نام ناموفق بود (کد ${toPersianDigits(response.code().toString())})."
+                val msg = extractMessage(json)
+                    ?: "ثبت‌نام ناموفق بود (کد ${toPersianDigits(response.code().toString())})."
 
-    val diagnostic = json?.optString("diagnostic")
-        ?.trim()
-        ?.takeIf { it.isNotBlank() && it != "null" }
-        ?.take(180)
+                val diagnostic = json?.optString("diagnostic")
+                    ?.trim()
+                    ?.takeIf { it.isNotBlank() && it != "null" }
+                    ?.take(180)
 
-    val detailedMessage = if (response.code() >= 500 && diagnostic != null) {
-        "$msg\nجزئیات فنی: $diagnostic"
-    } else {
-        msg
-    }
+                val detailedMessage = if (response.code() >= 500 && diagnostic != null) {
+                    "$msg\nجزئیات فنی: $diagnostic"
+                } else {
+                    msg
+                }
 
-    return@withContext AuthResult.Error(detailedMessage)
-}
+                return@withContext AuthResult.Error(detailedMessage)
+            }
 
             val token = json?.optString("token").orEmpty()
                 .ifBlank { json?.optString("accessToken").orEmpty() }
@@ -338,6 +366,7 @@ class AcademyRepository(
                     val entity = mapUserToEntity(userDto, fallbackPhone = normalizedMobile)
                     studentDao.insert(entity)
                     prefs.setLoggedInMobile(entity.mobile)
+                    registerFcmToken()
                     return@withContext AuthResult.Success(entity)
                 }
             }
@@ -842,8 +871,7 @@ class AcademyRepository(
         }
         return CampusResult.Success(mapper(json))
     }
-
-    private fun parseTicketSummary(obj: JSONObject, fallbackIndex: Int): CampusTicketSummary {
+        private fun parseTicketSummary(obj: JSONObject, fallbackIndex: Int): CampusTicketSummary {
         val subject = obj.optString("subject", "").ifBlank { "درخواست پشتیبانی" }
         val message = obj.optString("message", obj.optString("description", ""))
         val category = obj.optString("category", "عمومی").takeIf { it.isNotBlank() && it != "null" } ?: "عمومی"
@@ -1065,8 +1093,7 @@ class AcademyRepository(
             status = AccountStatusType.APPROVED.name
         )
     }
-
-    companion object {
+        companion object {
         fun normalizeDigits(input: String): String {
             val persian = charArrayOf('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹')
             val arabic = charArrayOf('٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩')
