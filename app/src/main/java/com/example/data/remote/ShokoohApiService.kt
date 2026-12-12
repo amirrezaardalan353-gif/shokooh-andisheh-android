@@ -1,3 +1,4 @@
+
 package com.example.data.remote
 
 import okhttp3.ResponseBody
@@ -41,6 +42,12 @@ interface ShokoohApiService {
     suspend fun downloadCampusFile(
         @Query("resource") resource: String,
         @Query("file") fileId: Int
+    ): Response<ResponseBody>
+
+    @POST("api/campus")
+    suspend fun registerFcmToken(
+        @Query("resource") resource: String = "fcm-token",
+        @Body body: FcmTokenRequest
     ): Response<ResponseBody>
 
     @POST("api/campus")
